@@ -1,0 +1,27 @@
+ls
+unzip actual_spring_boot_microservices.zip
+cd actual_spring_boot_microservices
+ls
+java -version
+mvn -version
+
+cd actual_spring_boot_microservices/user-service
+
+mvn spring-boot:run
+
+cd actual_spring_boot_microservices/product-service
+
+mvn spring-boot:run
+
+cd actual_spring_boot_microservices/order-service
+
+mvn spring-boot:run
+
+
+
+
+curl http://localhost:8081/users/1
+
+curl http://localhost:8082/products/101
+
+curl -X POST "http://localhost:8083/orders?userId=1&productId=101&quantity=2"
